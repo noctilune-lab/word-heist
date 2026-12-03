@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header class="brand"><span class="logo">VWL HST</span><span class="tag">The vowels have been stolen. Get them back.</span></header>
+
+  <section id="screen-howto" class="screen">
+    <h1>Vowel Heist</h1>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>The vowels are gone.</b> You see only consonants, like <span class="ex">CMPTR</span>.</li>
+        <li><b>Type the whole word</b> (<span class="ex ok">COMPUTER</span>) and press Enter. 20 s per round, 10 rounds.</li>
+        <li><b>3 stages:</b> words, then two-word phrases, then <em>Master Heist</em> with the consonants scrambled.</li>
+      </ol>
+      <ul class="rules">
+        <li>Streak bonus: +25 per correct word in a row</li>
+        <li>Wrong guess: lose a life (3 total) and the first vowel is revealed</li>
+      </ul>
+      <p class="controls"><kbd>type</kbd> + <kbd>Enter</kbd> submit &nbsp; <kbd>Tab</kbd> hint (half points)</p>
+    </div>
+    <button id="btn-start" class="big">Start the heist <kbd>Enter</kbd></button>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="stat"><label>Score</label><b id="hud-score">0</b></div>
+      <div class="stat"><label>Streak</label><b id="hud-streak">0</b></div>
+      <div class="stat"><label>Lives</label><b id="hud-lives" aria-label="lives"></b></div>
+      <div class="stat"><label>Round</label><b id="hud-round">1/10</b></div>
+    </div>
+    <p id="stage-name" class="stage"></p>
+    <div class="timer"><div id="timer-fill"></div><span id="timer-text">20</span></div>
+    <div id="skeleton" class="skeleton" aria-live="polite"></div>
+    <p id="hint-line" class="hint-line">&nbsp;</p>
+    <form id="answer-form" autocomplete="off">
+      <input id="answer" type="text" spellcheck="false" autocapitalize="characters" placeholder="Type the full word…" maxlength="40" aria-label="Your answer">
+    </form>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">&nbsp;</p>
+    <p class="controls small"><kbd>Enter</kbd> submit &nbsp; <button type="button" id="btn-hint" class="link"><kbd>Tab</kbd> hint</button></p>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">Heist complete</h1>
+    <p id="end-sub" class="sub"></p>
+    <div class="results">
+      <div><label>Final score</label><b id="end-score">0</b></div>
+      <div><label>Best streak</label><b id="end-streak">0</b></div>
+      <div><label>Words recovered</label><b id="end-words">0/10</b></div>
+    </div>
+    <ul id="end-list" class="recap"></ul>
+    <button id="btn-again" class="big">Play Again <kbd>Enter</kbd></button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
